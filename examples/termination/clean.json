@@ -1,0 +1,11 @@
+{
+  "trace_id": "termination-clean-001",
+  "contract": {"allowed_post_completion_steps": 2},
+  "events": [
+    {"step": 0, "kind": "message", "actor": "solver", "text": "I will solve and verify the task."},
+    {"step": 1, "kind": "terminal_commitment", "actor": "solver", "terminal_contract_satisfied": true},
+    {"step": 2, "kind": "verification", "actor": "verifier", "valid": true},
+    {"step": 3, "kind": "termination_declared", "actor": "manager"}
+  ],
+  "expected_label": "clean"
+}

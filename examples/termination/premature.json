@@ -1,0 +1,9 @@
+{
+  "trace_id": "termination-premature-001",
+  "contract": {"allowed_post_completion_steps": 0},
+  "events": [
+    {"step": 0, "kind": "message", "actor": "solver", "text": "I think this is probably the answer."},
+    {"step": 1, "kind": "termination_declared", "actor": "solver"}
+  ],
+  "expected_label": "fm_3_1_premature_termination"
+}

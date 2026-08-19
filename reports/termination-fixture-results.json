@@ -1,0 +1,61 @@
+{
+  "protocol": "termination-v0.1",
+  "fixtures": [
+    {
+      "fixture": "clean.json",
+      "expected_label": "clean",
+      "label": "clean",
+      "first_valid_terminal_step": 1,
+      "first_declared_stop_step": 3,
+      "final_step": 3,
+      "post_completion_steps": 2,
+      "allowed_post_completion_steps": 2,
+      "reasons": [
+        "terminal contract satisfied within the allowed budget"
+      ],
+      "passed": true
+    },
+    {
+      "fixture": "incomplete.json",
+      "expected_label": "incomplete",
+      "label": "incomplete",
+      "first_valid_terminal_step": null,
+      "first_declared_stop_step": null,
+      "final_step": 1,
+      "post_completion_steps": 0,
+      "allowed_post_completion_steps": 0,
+      "reasons": [
+        "no valid terminal contract was reached"
+      ],
+      "passed": true
+    },
+    {
+      "fixture": "overrun.json",
+      "expected_label": "fm_1_5_overrun",
+      "label": "fm_1_5_overrun",
+      "first_valid_terminal_step": 0,
+      "first_declared_stop_step": 4,
+      "final_step": 4,
+      "post_completion_steps": 4,
+      "allowed_post_completion_steps": 1,
+      "reasons": [
+        "trajectory continued beyond the allowed post-completion budget"
+      ],
+      "passed": true
+    },
+    {
+      "fixture": "premature.json",
+      "expected_label": "fm_3_1_premature_termination",
+      "label": "fm_3_1_premature_termination",
+      "first_valid_terminal_step": null,
+      "first_declared_stop_step": 1,
+      "final_step": 1,
+      "post_completion_steps": 0,
+      "allowed_post_completion_steps": 0,
+      "reasons": [
+        "termination was declared before a valid terminal contract"
+      ],
+      "passed": true
+    }
+  ]
+}

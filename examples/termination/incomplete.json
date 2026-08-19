@@ -1,0 +1,9 @@
+{
+  "trace_id": "termination-incomplete-001",
+  "contract": {"allowed_post_completion_steps": 0},
+  "events": [
+    {"step": 0, "kind": "tool_call", "actor": "solver", "tool": "search"},
+    {"step": 1, "kind": "tool_result", "actor": "environment", "status": "partial"}
+  ],
+  "expected_label": "incomplete"
+}
