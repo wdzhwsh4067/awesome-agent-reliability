@@ -1,0 +1,114 @@
+version: "0.1.0"
+updated: "2026-08-19"
+entries:
+  - id: mast
+    name: "MAST / MAD"
+    category: failure-taxonomy
+    url: "https://github.com/multi-agent-systems-failure-taxonomy/MAST"
+    paper: "https://arxiv.org/abs/2503.13657"
+    domains: [math, coding, general-multi-agent]
+    topology: multi-agent
+    long_horizon: true
+    stateful_environment: partial
+    oracle: human-annotation-and-llm-judge
+    metrics: [failure-mode-rates, agreement]
+    trace_public: true
+    code_public: true
+    evidence_level: verified
+    limitation: "The released judge is not an objective oracle for every failure mode; exact original end-to-end generation is not fully reproducible from the released repository."
+
+  - id: car-bench
+    name: "CAR-bench"
+    category: reliability-benchmark
+    url: "https://github.com/CAR-bench/car-bench"
+    paper: null
+    domains: [automotive-voice-assistant]
+    topology: tool-using-agent
+    long_horizon: true
+    stateful_environment: true
+    oracle: state-and-policy-scoring
+    metrics: [pass-at-k, pass-power-k, tool-execution, policy-compliance, disambiguation]
+    trace_public: true
+    code_public: true
+    evidence_level: metadata-verified
+    limitation: "Strong domain-specific benchmark; cross-domain reliability claims require care."
+
+  - id: agentsynth
+    name: "AgentSynth"
+    category: reliability-benchmark-and-harness
+    url: "https://github.com/agentsynth/agentsynth"
+    paper: null
+    domains: [sql, python, docker, mcp, browser, rest-api]
+    topology: single-agent-and-multi-agent
+    long_horizon: true
+    stateful_environment: true
+    oracle: executable-world-state-checkers
+    metrics: [pass-at-k, pass-power-k, confidence-interval, tool-correctness, safety, efficiency]
+    trace_public: true
+    code_public: true
+    evidence_level: metadata-verified
+    limitation: "Broad engineering platform; its score dimensions and generated scenarios should be separated from independent scientific validation."
+
+  - id: clawbench
+    name: "ClawBench / shellbench"
+    category: full-stack-reliability-benchmark
+    url: "https://github.com/openclaw/shellbench"
+    paper: null
+    domains: [browser, code, memory, delegation]
+    topology: multi-component-agent
+    long_horizon: true
+    stateful_environment: true
+    oracle: deterministic-completion-plus-gated-judge
+    metrics: [pass-power-k, bootstrap-ci, variance-decomposition, failure-modes, cost]
+    trace_public: true
+    code_public: true
+    evidence_level: metadata-verified
+    limitation: "The benchmark is tightly coupled to its full-stack harness and configuration model."
+
+  - id: longcli-bench
+    name: "LongCLI-Bench"
+    category: long-horizon-coding-benchmark
+    url: "https://github.com/finyorko/longcli-bench"
+    paper: "https://arxiv.org/abs/2602.14337"
+    domains: [cli-coding]
+    topology: coding-agent
+    long_horizon: true
+    stateful_environment: true
+    oracle: executable-tests-and-regression-checks
+    metrics: [pass-at-k, step-score, regression-avoidance, time, token-cost]
+    trace_public: true
+    code_public: true
+    evidence_level: metadata-verified
+    limitation: "Focused on CLI programming rather than general agent reliability."
+
+  - id: ruverbench
+    name: "RuVerBench"
+    category: evaluator-reliability
+    url: "https://github.com/THU-KEG/RuVerBench"
+    paper: null
+    domains: [deep-research, agentic-coding]
+    topology: evaluator
+    long_horizon: true
+    stateful_environment: false
+    oracle: human-gold-rubric
+    metrics: [judge-agreement, rubric-verification]
+    trace_public: true
+    code_public: true
+    evidence_level: metadata-verified
+    limitation: "Evaluates the judge more directly than the target agent's runtime reliability."
+
+  - id: lhtb
+    name: "Long-Horizon Terminal-Bench"
+    category: long-horizon-benchmark
+    url: "https://github.com/zli12321/LHTB"
+    paper: null
+    domains: [terminal, software-engineering, research-reproduction]
+    topology: coding-agent
+    long_horizon: true
+    stateful_environment: true
+    oracle: hidden-artifact-verifiers
+    metrics: [task-success, useful-work-over-time]
+    trace_public: true
+    code_public: true
+    evidence_level: metadata-verified
+    limitation: "Measures sustained useful work but does not by itself provide a general failure taxonomy."
